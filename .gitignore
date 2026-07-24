@@ -1,0 +1,8 @@
+# Authoring/export artifacts from the dc-runtime tool — keep local, don't deploy
+export-source.html
+Maxime Kirch Portfolio.dc.html
+Maxime Kirch Portfolio.html
+.thumbnail
+
+# System
+.DS_Store
