@@ -24,7 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; padding: 0; background: #0d0e0d; }
+  html, body { margin: 0; padding: 0; background: #0d0e0d; overflow-x: hidden; scrollbar-width: none; -ms-overflow-style: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
   * { box-sizing: border-box; }
   ::selection { background: #b6f24d; color: #0d0e0d; }
   a { color: #eceae4; text-decoration: none; }
@@ -82,7 +83,7 @@
   })();
 </script>
 </helmet>
-<div style="background:#0d0e0d; color:#eceae4; font-family:Archivo, Helvetica, sans-serif; min-height:100vh; overflow-x:hidden;">
+<div style="background:#0d0e0d; color:#eceae4; font-family:Archivo, Helvetica, sans-serif; min-height:100vh;">
 
   <div style="max-width:1400px; margin:0 auto; border-left:1px solid #24261f; border-right:1px solid #24261f;">
 
@@ -328,7 +329,7 @@
     <footer data-anim="rise" style="padding:clamp(56px,8vw,80px) clamp(20px,4vw,32px) 88px;">
       <div style="font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#b6f24d; margin-bottom:24px;">Remote missions · based in Montréal</div>
 
-      <h2 style="font-size: clamp(36px,5.4vw,84px); line-height: 0.95; letter-spacing: -0.035em; font-weight: 700; margin: 0 0 56px 0; max-width: 22ch; text-wrap: balance; width: 915px; height: 113px">Got a project ?</h2><div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:56px;">
+      <h2 style="font-size: clamp(36px,5.4vw,84px); line-height: 0.95; letter-spacing: -0.035em; font-weight: 700; margin: 0 0 56px 0; max-width: 22ch; text-wrap: balance;">Got a project ?</h2><div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:56px;">
         <a href="mailto:maxime.kirch@gmail.com" style="background:#b6f24d; color:#0d0e0d; font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:16px 24px;" style-hover="background:#eceae4">BOOK A MISSION -&gt;</a>
 
       </div>
