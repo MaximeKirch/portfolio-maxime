@@ -88,26 +88,34 @@
     if (window.__mkTopbarInit) return;
     window.__mkTopbarInit = true;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var bar = document.getElementById('topbar');
-    if (!bar) return;
-    var lastY = window.scrollY;
-    var hidden = false;
-    var threshold = 80;
-    var delta = 6;
-    window.addEventListener('scroll', function () {
-      var y = window.scrollY;
-      var diff = y - lastY;
-      if (y < threshold) {
-        if (hidden) { bar.style.transform = 'translateY(0)'; hidden = false; }
-      } else if (diff > delta && !hidden) {
-        bar.style.transform = 'translateY(-100%)';
-        hidden = true;
-      } else if (diff < -delta && hidden) {
-        bar.style.transform = 'translateY(0)';
-        hidden = false;
+
+    var started = Date.now();
+    function attach() {
+      var bar = document.getElementById('topbar');
+      if (!bar) {
+        if (Date.now() - started > 4000) return;
+        return setTimeout(attach, 60);
       }
-      lastY = y;
-    }, { passive: true });
+      var lastY = window.scrollY;
+      var hidden = false;
+      var threshold = 80;
+      var delta = 6;
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        var diff = y - lastY;
+        if (y < threshold) {
+          if (hidden) { bar.style.transform = 'translateY(0)'; hidden = false; }
+        } else if (diff > delta && !hidden) {
+          bar.style.transform = 'translateY(-100%)';
+          hidden = true;
+        } else if (diff < -delta && hidden) {
+          bar.style.transform = 'translateY(0)';
+          hidden = false;
+        }
+        lastY = y;
+      }, { passive: true });
+    }
+    attach();
   })();
 </script>
 </helmet>
