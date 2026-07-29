@@ -83,12 +83,39 @@
     boot();
   })();
 </script>
+<script>
+  (function () {
+    if (window.__mkTopbarInit) return;
+    window.__mkTopbarInit = true;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bar = document.getElementById('topbar');
+    if (!bar) return;
+    var lastY = window.scrollY;
+    var hidden = false;
+    var threshold = 80;
+    var delta = 6;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      var diff = y - lastY;
+      if (y < threshold) {
+        if (hidden) { bar.style.transform = 'translateY(0)'; hidden = false; }
+      } else if (diff > delta && !hidden) {
+        bar.style.transform = 'translateY(-100%)';
+        hidden = true;
+      } else if (diff < -delta && hidden) {
+        bar.style.transform = 'translateY(0)';
+        hidden = false;
+      }
+      lastY = y;
+    }, { passive: true });
+  })();
+</script>
 </helmet>
 <div style="background:#0d0e0d; color:#eceae4; font-family:Archivo, Helvetica, sans-serif; min-height:100vh;">
 
   <div style="max-width:1400px; margin:0 auto; border-left:1px solid #2f3229; border-right:1px solid #2f3229;">
 
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:14px 24px; flex-wrap:wrap; padding:30px clamp(24px,4.5vw,52px); border-bottom:1px solid #2f3229; font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:#b8bcb2; position:sticky; top:0; background:#0d0e0dfa; backdrop-filter:blur(6px); z-index:20;">
+    <div id="topbar" style="display:flex; align-items:center; justify-content:space-between; gap:14px 24px; flex-wrap:wrap; padding:30px clamp(24px,4.5vw,52px); border-bottom:1px solid #2f3229; font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:#b8bcb2; position:sticky; top:0; background:#0d0e0dfa; backdrop-filter:blur(6px); z-index:20; transition:transform 0.3s ease; will-change:transform;">
       <div style="display:flex; align-items:center; gap:14px;">
         <span style="color:#eceae4;">Maxime Kirch</span>
         <span style="color:#4e5249;">/</span>
